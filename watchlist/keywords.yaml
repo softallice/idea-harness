@@ -1,0 +1,68 @@
+# Idea Harness 워치리스트
+# 토픽별 키워드/소스/필터를 정의한다. /watch 가 이 파일을 읽어 모든 토픽을 순회한다.
+# 새 토픽을 추가하고 /watch 를 다시 호출하면 즉시 반영된다.
+
+version: 1
+
+topics:
+  # 예시 1: 베이퍼챔버 (사용자 도메인 예시)
+  - id: vapor-chamber
+    label: "Vapor Chamber & Two-Phase Cooling"
+    keywords:
+      - "vapor chamber"
+      - "베이퍼챔버"
+      - "two-phase cooling"
+      - "ultra-thin heat pipe"
+      - "biporous wick"
+    sources: [huggingface, reddit, youtube]
+    subreddits: [hardware, ECE, AskEngineers, PhysicsStudents]
+    youtube_channels: []           # 빈 리스트면 키워드 검색만
+    priority: high
+
+  # 예시 2: AI 에이전트
+  - id: ai-agents
+    label: "Agentic AI / Multi-Agent Orchestration"
+    keywords:
+      - "agentic"
+      - "sub-agent"
+      - "multi-agent"
+      - "agent orchestration"
+      - "Claude Code"
+    sources: [huggingface, reddit, youtube]
+    subreddits: [LocalLLaMA, MachineLearning, ClaudeAI]
+    youtube_channels: []
+    priority: high
+
+  # 예시 3: 사용자 임의 토픽 추가 위치
+  # - id: my-topic
+  #   label: "My Topic"
+  #   keywords: ["..."]
+  #   sources: [reddit]
+  #   subreddits: [...]
+  #   priority: normal
+
+filters:
+  # Reddit
+  reddit_min_score: 50         # upvotes 최소
+  reddit_min_comments: 5
+  reddit_time_window: week     # hour, day, week, month, year, all
+
+  # YouTube
+  youtube_min_views: 5000
+  youtube_recency_days: 14
+  youtube_min_duration_sec: 120  # shorts 제외
+
+  # HuggingFace
+  hf_dataset_min_downloads: 100
+  hf_recency_days: 30
+  hf_filter_kinds: [datasets, papers]   # models 제외 옵션
+
+# 관찰 자동 점수화 (0–10). content-curator 가 사용.
+scoring:
+  weights:
+    keyword_match: 3        # 키워드 hit 수
+    source_authority: 2     # 학술/공식 채널 가산
+    recency: 2              # 최근일수록 가산
+    engagement: 2           # 좋아요/댓글/다운로드
+    novelty: 1              # 기존 OBS와의 중복도 역수
+  min_score_to_keep: 5      # 5 미만은 자동 폐기

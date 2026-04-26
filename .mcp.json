@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "huggingface": {
+      "url": "https://huggingface.co/mcp"
+    },
+    "reddit": {
+      "command": "npx",
+      "args": ["-y", "@hawstein/mcp-server-reddit"],
+      "env": {
+        "REDDIT_CLIENT_ID": "${REDDIT_CLIENT_ID}",
+        "REDDIT_CLIENT_SECRET": "${REDDIT_CLIENT_SECRET}",
+        "REDDIT_USER_AGENT": "idea-harness/0.1"
+      }
+    },
+    "youtube": {
+      "command": "npx",
+      "args": ["-y", "@anaisbetts/mcp-youtube"]
+    }
+  }
+}
